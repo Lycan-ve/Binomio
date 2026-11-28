@@ -96,3 +96,18 @@
   .animate-float, .animate-marquee, .animate-blob, .text-gradient { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---- Experiencia móvil ---- */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+/* Oculta la barra de scroll de los filtros en móvil */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

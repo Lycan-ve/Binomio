@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import Reveal from "@/components/reveal";
 import WaButton from "@/components/wa-button";
+import WaFab from "@/components/wa-fab";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/site";
 
 // Fotos servidas desde public/__l5e/assets-v1/ (mismas rutas que la versión anterior).
@@ -42,8 +43,8 @@ const brands = ["Xerjoff", "Dior", "Lattafa", "Al Haramain", "Afnan", "Armaf", "
 export default function Index() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground">
-      <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between bg-background/60 px-6 py-5 backdrop-blur-md md:px-12">
-        <span className="font-display text-2xl tracking-[0.35em]">BINOMIO</span>
+      <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between bg-background/60 px-4 py-4 backdrop-blur-md md:px-12 md:py-5">
+        <span className="font-display text-xl tracking-[0.3em] md:text-2xl md:tracking-[0.35em]">BINOMIO</span>
         <div className="flex items-center gap-4">
           <Link
             href="/coleccion"
@@ -71,7 +72,7 @@ export default function Index() {
         >
           BINOMIO
         </span>
-        <div className="relative mx-auto grid min-h-[90vh] max-w-6xl items-center gap-14 px-6 pt-32 pb-20 md:grid-cols-[1.1fr_0.9fr] md:px-12">
+        <div className="relative mx-auto grid min-h-[85vh] max-w-6xl items-center gap-10 px-6 pt-28 pb-16 md:grid-cols-[1.1fr_0.9fr] md:gap-14 md:px-12 md:pt-32 md:pb-20">
           <div>
             <Reveal>
               <p className="mb-6 inline-block rounded-full border border-accent/40 px-4 py-1 text-xs uppercase tracking-[0.35em] text-accent">
@@ -79,18 +80,20 @@ export default function Index() {
               </p>
             </Reveal>
             <Reveal delay={120}>
-              <h1 className="font-display text-6xl leading-[0.95] md:text-8xl">
+              <h1 className="font-display text-5xl leading-[0.95] sm:text-6xl md:text-8xl">
                 La confluencia perfecta de <em className="text-gradient">dos esencias.</em>
               </h1>
             </Reveal>
             <Reveal delay={240}>
-              <p className="mt-8 max-w-md text-lg text-muted-foreground">
+              <p className="mt-6 max-w-md text-base text-muted-foreground md:mt-8 md:text-lg">
                 No vendemos perfumes. Te entregamos una firma. Fragancias árabes y de diseñador que
                 hablan antes que tú.
               </p>
             </Reveal>
-            <Reveal delay={360} className="mt-10 flex flex-wrap items-center gap-5">
-              <WaButton label="Pedir por WhatsApp" />
+            <Reveal delay={360} className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5 md:mt-10">
+              <div className="sm:[&>a]:w-auto [&>a]:w-full [&>a]:justify-center">
+                <WaButton label="Pedir por WhatsApp" />
+              </div>
               <Link
                 href="/coleccion"
                 className="text-sm uppercase tracking-[0.2em] underline decoration-accent decoration-2 underline-offset-8 transition hover:text-accent"
@@ -118,8 +121,8 @@ export default function Index() {
         </div>
       </section>
 
-      <div className="relative -rotate-2 scale-105 overflow-hidden border-y border-primary/50 bg-primary py-5">
-        <div className="flex w-max animate-marquee gap-12 whitespace-nowrap font-display text-3xl italic text-primary-foreground md:text-4xl">
+      <div className="relative -rotate-2 scale-105 overflow-hidden border-y border-primary/50 bg-primary py-4 md:py-5">
+        <div className="flex w-max animate-marquee gap-12 whitespace-nowrap font-display text-2xl italic text-primary-foreground md:text-4xl">
           {[...brands, ...brands, ...brands, ...brands].map((b, i) => (
             <span key={i} className="flex items-center gap-12">
               {b}
@@ -129,7 +132,7 @@ export default function Index() {
         </div>
       </div>
 
-      <section id="coleccion" className="mx-auto max-w-6xl px-6 py-28 md:px-12">
+      <section id="coleccion" className="mx-auto max-w-6xl px-6 py-20 md:px-12 md:py-28">
         <Reveal className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="text-xs uppercase tracking-[0.4em] text-accent">Colección</p>
@@ -149,7 +152,7 @@ export default function Index() {
             </Link>
           </div>
         </Reveal>
-        <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
           {gallery.map((p, i) => (
             <Reveal key={p.name} delay={(i % 4) * 100} className={i % 2 === 1 ? "lg:translate-y-10" : ""}>
               <a
@@ -182,8 +185,8 @@ export default function Index() {
 
       <section className="relative overflow-hidden border-y border-border">
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/30 blur-3xl animate-blob" />
-        <Reveal className="relative mx-auto max-w-4xl px-6 py-32 text-center">
-          <h2 className="font-display text-5xl leading-[0.95] md:text-7xl">
+        <Reveal className="relative mx-auto max-w-4xl px-6 py-20 text-center md:py-32">
+          <h2 className="font-display text-4xl leading-[0.95] sm:text-5xl md:text-7xl">
             Huele a lo que <em className="text-gradient">quieres ser.</em>
           </h2>
           <p className="mx-auto mt-6 max-w-md text-muted-foreground">
@@ -195,7 +198,7 @@ export default function Index() {
         </Reveal>
       </section>
 
-      <footer className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-10 text-sm text-muted-foreground md:flex-row md:px-12">
+      <footer className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-muted-foreground md:flex-row md:px-12 md:py-10">
         <span className="font-display text-lg tracking-[0.3em] text-foreground">BINOMIO</span>
         <div className="flex gap-6">
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="hover:text-accent">
@@ -206,6 +209,7 @@ export default function Index() {
           </a>
         </div>
       </footer>
+      <WaFab />
     </div>
   );
 }
