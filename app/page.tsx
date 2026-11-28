@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import Reveal from "@/components/reveal";
 import WaButton from "@/components/wa-button";
@@ -14,7 +15,7 @@ const IMG = {
   yara: "/__l5e/assets-v1/eb5dd08c-e46a-49b6-800e-705dc5339ef6/yara.jpg",
   cdnWoman: "/__l5e/assets-v1/5314a8c3-ea97-4876-8bf2-55a477f1f868/club-de-nuit-woman.jpg",
   asad: "/__l5e/assets-v1/add47227-7280-43e3-a4f5-5dfe75f85142/asad.jpg",
-  amberBlack: "/__l5e/assets-v1/cd449325-135e-48d8-bfb1-bca05a7297f0/amber-oud-black.jpg",
+  amberBlack: "/__l5e/assets-v1/cd449325-135e-48d8-bfb1-bc46-94862b55477f/amber-oud-black.jpg",
   honor: "/__l5e/assets-v1/e6442dae-8ae8-4b27-bc46-94862b55477f/honor-glory.jpg",
   amethyst: "/__l5e/assets-v1/9ebf5841-61e9-4b3c-8b7a-0db2f06817e7/amethyst.jpg",
   royal: "/__l5e/assets-v1/3a63cac1-974f-4186-82f4-8b0bb2ba11b9/royal-amber.jpg",
@@ -43,14 +44,22 @@ export default function Index() {
     <div className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground">
       <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between bg-background/60 px-6 py-5 backdrop-blur-md md:px-12">
         <span className="font-display text-2xl tracking-[0.35em]">BINOMIO</span>
-        <a
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="rounded-full border border-border px-4 py-2 text-xs uppercase tracking-[0.2em] transition hover:border-accent hover:text-accent"
-        >
-          {INSTAGRAM_HANDLE}
-        </a>
+        <div className="flex items-center gap-4">
+          <Link
+            href="/coleccion"
+            className="hidden rounded-full border border-border px-4 py-2 text-xs uppercase tracking-[0.2em] transition hover:border-accent hover:text-accent md:inline-block"
+          >
+            Colección
+          </Link>
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full border border-border px-4 py-2 text-xs uppercase tracking-[0.2em] transition hover:border-accent hover:text-accent"
+          >
+            {INSTAGRAM_HANDLE}
+          </a>
+        </div>
       </header>
 
       <section className="relative overflow-hidden">
@@ -82,12 +91,12 @@ export default function Index() {
             </Reveal>
             <Reveal delay={360} className="mt-10 flex flex-wrap items-center gap-5">
               <WaButton label="Pedir por WhatsApp" />
-              <a
-                href="#coleccion"
+              <Link
+                href="/coleccion"
                 className="text-sm uppercase tracking-[0.2em] underline decoration-accent decoration-2 underline-offset-8 transition hover:text-accent"
               >
                 Ver colección
-              </a>
+              </Link>
             </Reveal>
           </div>
           <Reveal delay={200} className="relative">
@@ -128,9 +137,17 @@ export default function Index() {
               Elige tu <em className="text-gradient">obsesión</em>
             </h2>
           </div>
-          <p className="max-w-xs text-muted-foreground">
-            Disponibilidad sujeta a existencia. Pregúntanos por WhatsApp.
-          </p>
+          <div>
+            <p className="max-w-xs text-muted-foreground">
+              Disponibilidad sujeta a existencia. Pregúntanos por WhatsApp.
+            </p>
+            <Link
+              href="/coleccion"
+              className="mt-3 inline-block text-xs uppercase tracking-[0.25em] text-accent underline underline-offset-4"
+            >
+              Ver catálogo completo →
+            </Link>
+          </div>
         </Reveal>
         <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4">
           {gallery.map((p, i) => (
@@ -144,7 +161,7 @@ export default function Index() {
                 <div className="relative aspect-[3/4] overflow-hidden">
                   <Image
                     src={p.img}
-                    alt={`${p.brand} ${p.name}`}
+                    alt={p.brand + " " + p.name}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
                     className="object-cover transition duration-700 group-hover:scale-110"
@@ -173,7 +190,7 @@ export default function Index() {
             Cuéntanos qué te gusta y te recomendamos la fragancia ideal.
           </p>
           <div className="mt-12">
-            <WaButton label={`Escríbenos: ${WHATSAPP_DISPLAY}`} />
+            <WaButton label={"Escríbenos: " + WHATSAPP_DISPLAY} />
           </div>
         </Reveal>
       </section>
