@@ -1,24 +1,29 @@
-# Binomio — código completo
+# Binomio — sitio en Next.js
 
-El proyecto actual usa TanStack Start, React, TypeScript y Tailwind CSS, no Next.js. No ejecutes create-next-app para abrirlo.
+Página promocional de perfumes (sin precios, stock ni carrito), con enlaces a WhatsApp e Instagram.
 
-## Abrir en tu computadora
+Stack: Next.js (App Router), React, TypeScript y Tailwind CSS v4. Pensado para desplegar en Vercel.
 
-1. Instala Bun desde https://bun.sh.
-2. Descomprime el ZIP y abre una terminal dentro de la carpeta binomio.
-3. Ejecuta `bun install`.
-4. Ejecuta `bun run dev` y abre la dirección que muestre la terminal.
+## Correr en tu computadora
+
+1. Instala Node.js 20 o superior desde https://nodejs.org.
+2. Abre una terminal en la carpeta del proyecto.
+3. Ejecuta `npm install`.
+4. Ejecuta `npm run dev` y abre http://localhost:3000.
+
+## Desplegar en Vercel
+
+1. Entra a https://vercel.com/new e importa el repositorio Lycan-ve/Binomio.
+2. Vercel detecta Next.js automáticamente; no hay variables de entorno obligatorias.
+3. (Opcional) Tras el primer deploy, define `NEXT_PUBLIC_SITE_URL` con la URL final del sitio para que las vistas previas al compartir (og:image) usen el dominio correcto.
 
 ## Archivos principales
 
-- Página: src/routes/index.tsx
-- Estilos y animaciones: src/styles.css
-- Encabezado del documento: src/routes/__root.tsx
-- Fotos originales: public/__l5e/assets-v1/
-- Referencias de fotos: src/assets/perfumes/
+- Página: app/page.tsx
+- Encabezado del documento y metadatos: app/layout.tsx
+- Estilos y animaciones: app/globals.css
+- Componentes: components/ (reveal, wa-button)
+- Datos de contacto: lib/site.ts
+- Fotos: public/__l5e/assets-v1/ (se sirven por su ruta original)
 
-Incluye todo el código actual, componentes, pruebas y configuración, además de las 13 fotos utilizadas por la página (no las 119 del archivo original). Las fotos conservan sus rutas y están incluidas físicamente.
-
-Página promocional sin precios, stock ni carrito, con enlaces a WhatsApp e Instagram.
-
-No se modificó la página ni se convirtió a Next.js. La instalación fuera de Lovable no se ha probado.
+La página conservó el diseño, las animaciones y los enlaces de la versión anterior. El proyecto ya no usa el config de Lovable ni los punteros de assets (asset.json); la versión anterior en TanStack Start queda en el historial de git.
