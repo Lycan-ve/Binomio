@@ -44,16 +44,21 @@ export default function Index() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground">
       <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between bg-background/60 px-4 py-4 backdrop-blur-md md:px-12 md:py-5">
-        <Link href="/" aria-label="Binomio — Inicio">
-          <Image
-            src="/binomio-crop-circle-color.png"
-            alt="Binomio"
-            width={160}
-            height={48}
-            priority
-            className="h-9 w-auto md:h-10"
-          />
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link href="/" aria-label="Binomio — Inicio">
+            <Image
+              src="/binomio-crop-circle-color.png"
+              alt="Binomio"
+              width={160}
+              height={48}
+              priority
+              className="h-9 w-auto md:h-10"
+            />
+          </Link>
+          <span className="font-display text-xl tracking-[0.3em] md:text-2xl md:tracking-[0.35em]">
+            BINOMIO
+          </span>
+        </div>
         <div className="flex items-center gap-4">
           <Link
             href="/coleccion"
