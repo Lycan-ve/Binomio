@@ -214,6 +214,9 @@ export default function Index() {
 
       <footer className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-muted-foreground md:flex-row md:px-12 md:py-10">
         <Image src="/binomio-crop-circle-color.png" alt="Binomio" width={140} height={42} className="h-8 w-auto md:h-9" />
+        <span className="font-display text-xl tracking-[0.3em] md:text-2xl md:tracking-[0.35em]">
+            BINOMIO
+          </span>
         <div className="flex gap-6">
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="hover:text-accent">
             WhatsApp {WHATSAPP_DISPLAY}
