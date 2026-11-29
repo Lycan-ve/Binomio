@@ -31,9 +31,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/__l5e/assets-v1/2bceeb5e-2903-49bd-8c8b-60ee185721ae/soprano.jpg",
-        width: 960,
-        height: 1280,
+        url: "/binomio-crop-circle-color.png",
+        width: 512,
+        height: 512,
       },
     ],
   },

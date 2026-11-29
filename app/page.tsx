@@ -6,21 +6,21 @@ import WaButton from "@/components/wa-button";
 import WaFab from "@/components/wa-fab";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/site";
 
-// Fotos servidas desde public/__l5e/assets-v1/ (mismas rutas que la versión anterior).
+// Fotos servidas desde public/Perfumes/ (organizadas por marca).
 const IMG = {
-  soprano: "/__l5e/assets-v1/2bceeb5e-2903-49bd-8c8b-60ee185721ae/soprano.jpg",
-  sauvage: "/__l5e/assets-v1/74d1190e-a691-4528-a9cd-8959ca8e8891/sauvage.jpg",
-  afnan: "/__l5e/assets-v1/27ac14e5-2dac-411c-bf8b-63e1465c78dd/afnan-9pm.jpg",
-  amberWhite: "/__l5e/assets-v1/4d99d045-6253-4b7a-90b4-ee926cc9b73d/amber-oud-white.jpg",
-  zanzibar: "/__l5e/assets-v1/394d5808-5d65-40d7-b19a-6437e44d5a51/asad-zanzibar.jpg",
-  yara: "/__l5e/assets-v1/eb5dd08c-e46a-49b6-800e-705dc5339ef6/yara.jpg",
-  cdnWoman: "/__l5e/assets-v1/5314a8c3-ea97-4876-8bf2-55a477f1f868/club-de-nuit-woman.jpg",
-  asad: "/__l5e/assets-v1/add47227-7280-43e3-a4f5-5dfe75f85142/asad.jpg",
-  amberBlack: "/__l5e/assets-v1/cd449325-135e-48d8-bfb1-bc46-94862b55477f/amber-oud-black.jpg",
-  honor: "/__l5e/assets-v1/e6442dae-8ae8-4b27-bc46-94862b55477f/honor-glory.jpg",
-  amethyst: "/__l5e/assets-v1/9ebf5841-61e9-4b3c-8b7a-0db2f06817e7/amethyst.jpg",
-  royal: "/__l5e/assets-v1/3a63cac1-974f-4186-82f4-8b0bb2ba11b9/royal-amber.jpg",
-  giftSet: "/__l5e/assets-v1/59683715-f20e-4ece-8768-4b885b49fc7f/gift-set.jpg",
+  soprano: "/Perfumes/XERJOFF/soprano_eau_de_parfum.jpeg",
+  sauvage: "/Perfumes/DIOR/sauvage.jpeg",
+  afnan: "/Perfumes/AFNAN/9_pm_100ml.jpeg",
+  amberWhite: "/Perfumes/AL_HARAMAIN/amber_oud_white_edition.jpeg",
+  zanzibar: "/Perfumes/LATTAFA/asad_zanzibar_eau_de_parfum_100ml.jpeg",
+  yara: "/Perfumes/LATTAFA/yara_100ml.jpeg",
+  cdnWoman: "/Perfumes/ARMAF/club_de_nuit_woman_105ml.jpeg",
+  asad: "/Perfumes/LATTAFA/asad_eau_de_parfum_100ml.jpeg",
+  amberBlack: "/Perfumes/AL_HARAMAIN/amber_oud_private_edition.jpeg",
+  honor: "/Perfumes/LATTAFA/bade_e_al_oud_honor_glory.jpeg",
+  amethyst: "/Perfumes/LATTAFA/badee_al_oud_amethyst.jpeg",
+  royal: "/Perfumes/ORIENTICA/amber_rouge_eau_de_parfum.jpeg",
+  giftSet: "/Perfumes/ARMAF/club_de_nuit_set_3_perfumes.jpeg",
 };
 
 const gallery = [
@@ -31,10 +31,10 @@ const gallery = [
   { img: IMG.yara, name: "Yara", brand: "Lattafa" },
   { img: IMG.cdnWoman, name: "Club de Nuit Woman", brand: "Armaf" },
   { img: IMG.asad, name: "Asad", brand: "Lattafa" },
-  { img: IMG.amberBlack, name: "Amber Oud Black Edition", brand: "Al Haramain" },
+  { img: IMG.amberBlack, name: "Amber Oud Private Edition", brand: "Al Haramain" },
   { img: IMG.honor, name: "Bade'e Al Oud Honor & Glory", brand: "Lattafa" },
   { img: IMG.amethyst, name: "Bade'e Al Oud Amethyst", brand: "Lattafa" },
-  { img: IMG.royal, name: "Royal Amber", brand: "Orientica" },
+  { img: IMG.royal, name: "Amber Rouge", brand: "Orientica" },
   { img: IMG.giftSet, name: "Sets de regalo", brand: "Colecciones" },
 ];
 
@@ -44,7 +44,16 @@ export default function Index() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground">
       <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between bg-background/60 px-4 py-4 backdrop-blur-md md:px-12 md:py-5">
-        <span className="font-display text-xl tracking-[0.3em] md:text-2xl md:tracking-[0.35em]">BINOMIO</span>
+        <Link href="/" aria-label="Binomio — Inicio">
+          <Image
+            src="/binomio-crop-circle-color.png"
+            alt="Binomio"
+            width={160}
+            height={48}
+            priority
+            className="h-9 w-auto md:h-10"
+          />
+        </Link>
         <div className="flex items-center gap-4">
           <Link
             href="/coleccion"
@@ -199,7 +208,7 @@ export default function Index() {
       </section>
 
       <footer className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-muted-foreground md:flex-row md:px-12 md:py-10">
-        <span className="font-display text-lg tracking-[0.3em] text-foreground">BINOMIO</span>
+        <Image src="/binomio-crop-circle-color.png" alt="Binomio" width={140} height={42} className="h-8 w-auto md:h-9" />
         <div className="flex gap-6">
           <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="hover:text-accent">
             WhatsApp {WHATSAPP_DISPLAY}
